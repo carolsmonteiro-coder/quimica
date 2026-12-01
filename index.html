@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Química orgânica em 10 grupos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Layout: uma coluna de leitura (máx. 720px), trilho de assuntos fixo no topo,
+   um assunto por vez dividido em 4 abas curtas. Marca-texto amarelo = o que fixar. */
+:root{
+  --bg:#f3f5fa; --surface:#ffffff; --ink:#18213a; --muted:#5a6480; --line:#d9deea;
+  --accent:#0c6a74; --accent-ink:#ffffff; --mark:#ffe27a; --mark-ink:#18213a;
+  --good:#1c7a4c; --good-bg:#e2f4ea; --bad:#b3332f; --bad-bg:#fbe6e4;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10162a; --surface:#1a2240; --ink:#eef1fa; --muted:#a4adc8; --line:#2f3960;
+    --accent:#86d9df; --accent-ink:#062a2e; --mark:#e9c84a; --mark-ink:#14192e;
+    --good:#6fd6a0; --good-bg:#173a2b; --bad:#ff9a94; --bad-bg:#45201f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10162a; --surface:#1a2240; --ink:#eef1fa; --muted:#a4adc8; --line:#2f3960;
+  --accent:#86d9df; --accent-ink:#062a2e; --mark:#e9c84a; --mark-ink:#14192e;
+  --good:#6fd6a0; --good-bg:#173a2b; --bad:#ff9a94; --bad-bg:#45201f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header.top{padding:24px 0 12px}
+header.top h1{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:800}
+header.top p{color:var(--muted);margin-top:6px}
+.progress{display:flex;align-items:center;gap:12px;margin-top:14px}
+.bar{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s}
+.progress span{font-size:.9rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+nav.rail{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.rail-in{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:720px;margin:0 auto;scrollbar-width:none}
+.rail-in::-webkit-scrollbar{display:none}
+.ep-btn{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 14px 8px 8px;min-height:44px}
+.ep-btn b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);font-family:var(--display);font-size:.95rem}
+.ep-btn span{font-size:.92rem;white-space:nowrap}
+.ep-btn[aria-current="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.ep-btn[aria-current="true"] b{background:var(--accent-ink);color:var(--accent)}
+.ep-btn.done b{background:var(--good);color:var(--surface)}
+main{padding:22px 0 60px}
+.ep-head .when{display:inline-block;font-size:.9rem;font-weight:700;background:var(--mark);color:var(--mark-ink);padding:2px 10px;border-radius:6px}
+.ep-head h2{font-size:clamp(1.5rem,4.6vw,2.1rem);font-weight:800;margin-top:10px}
+.ep-head p{margin-top:10px;max-width:65ch}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:20px 0 16px;background:var(--line);padding:5px;border-radius:var(--r)}
+.tab{border:0;background:transparent;border-radius:10px;padding:10px 4px;min-height:44px;font-weight:700;font-size:.93rem}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.panel{display:flex;flex-direction:column;gap:14px}
+.step-count{font-size:.88rem;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.step h3{font-size:1.3rem;margin:6px 0 8px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.dots button{width:26px;height:10px;padding:0;border:0;border-radius:99px;background:var(--line)}
+.dots button[aria-current="true"]{background:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:10px 18px;min-height:46px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+.link{border:0;background:none;color:var(--accent);font-weight:700;padding:8px 0;text-decoration:underline;text-align:left}
+ol.all{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px}
+ol.all b{font-family:var(--display)}
+.remember{background:var(--mark);color:var(--mark-ink);border-radius:var(--r);padding:16px 18px}
+.remember small{display:block;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem;margin-bottom:4px}
+.remember ol{margin:6px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.person{text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:var(--r);padding:14px;min-height:92px;display:flex;flex-direction:column;gap:6px}
+.person b{font-family:var(--display);font-size:1.08rem}
+.person .hint{font-size:.85rem;color:var(--accent);font-weight:700}
+.person .role{font-size:.95rem;line-height:1.45}
+.person[aria-expanded="true"]{border-color:var(--accent)}
+.note{font-size:.92rem;color:var(--muted)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 18px}
+summary{cursor:pointer;font-family:var(--display);font-weight:600;font-size:1.1rem;padding:16px 0;list-style-position:outside;margin-left:1em}
+details p{padding:0 0 16px;max-width:65ch}
+.q-count{font-size:.88rem;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.q h3{font-size:1.2rem;margin:6px 0 14px;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt .tag{display:block;font-size:.8rem;font-weight:700;margin-top:2px}
+.opt.right .tag{color:var(--good)} .opt.wrong .tag{color:var(--bad)}
+.qnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:10px}
+.qnav button{min-height:40px;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;font-weight:700;font-variant-numeric:tabular-nums;padding:0}
+.qnav button.ok{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.qnav button.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.qnav button[aria-current="true"]{outline:3px solid var(--accent);outline-offset:1px}
+.qnav button:disabled{opacity:.45;cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--bg);border-left:4px solid var(--accent)}
+.fb b{font-family:var(--display)}
+.score{text-align:center;padding:26px 18px}
+.score .big{font-family:var(--display);font-weight:800;font-size:3rem;font-variant-numeric:tabular-nums;line-height:1}
+.score p{margin-top:10px}
+.score .row{justify-content:center}
+footer{color:var(--muted);font-size:.88rem;padding:0 0 40px}
+@media (min-width:700px){body{font-size:1.125rem}.tab{font-size:1rem}.card{padding:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Química orgânica em 10 grupos</h1>
+    <p>Nomenclatura e propriedades. Prova e entrega do resumo em 07/12, às 12:05.</p>
+    <div class="progress"><div class="bar"><i id="bar"></i></div><span id="progress-text">0 de 5 quizzes feitos</span></div>
+  </header>
+</div>
+<nav class="rail" aria-label="Assuntos"><div class="rail-in" id="rail"></div></nav>
+<div class="wrap">
+  <main id="main"></main>
+  <footer>Seu progresso fica salvo só neste aparelho. Confira os nomes e os exemplos com o caderno e as listas do professor.</footer>
+</div>
+
+<script>
+var EPS = [
+{
+ id:"nomes", short:"Dar nome", title:"Como dar nome a um composto", when:"Nomenclatura · a base de tudo",
+ syn:"O nome de um composto orgânico é montado com três pedaços: o prefixo diz quantos carbonos há, o infixo diz o tipo de ligação entre eles e o sufixo diz a qual grupo o composto pertence.",
+ rem:["Prefixo é o número de carbonos da cadeia principal: met (1), et (2), prop (3), but (4), pent (5), hex (6).","Infixo é o tipo de ligação entre os carbonos: an para só simples, en para uma dupla, in para uma tripla.","Sufixo é o grupo: o para hidrocarboneto, ol para álcool, al para aldeído, ona para cetona, oico para ácido carboxílico."],
+ steps:[
+  ["Prefixo: quantos carbonos","1 carbono é met, 2 é et, 3 é prop, 4 é but, 5 é pent, 6 é hex, 7 é hept, 8 é oct, 9 é non e 10 é dec."],
+  ["Infixo: que tipo de ligação","Só ligações simples é an. Uma ligação dupla é en. Uma ligação tripla é in. Duas duplas é dien."],
+  ["Sufixo: qual é o grupo","Hidrocarboneto termina em o. Álcool em ol. Aldeído em al. Cetona em ona. Ácido carboxílico em oico, com a palavra ácido na frente."],
+  ["Passo 1: achar o grupo funcional","É ele que decide o sufixo. Procure OH, C=O, COOH, oxigênio entre carbonos ou nitrogênio."],
+  ["Passo 2: achar a cadeia principal","É a maior sequência de carbonos que contém o grupo funcional e as ligações duplas ou triplas."],
+  ["Passo 3: numerar os carbonos","Comece pela ponta mais próxima do grupo funcional. Se não houver, pela ponta mais próxima da dupla ou tripla. Se também não houver, pela mais próxima da ramificação."],
+  ["Passo 4: dar nome às ramificações","O que fica fora da cadeia principal é ramificação. –CH₃ é metil. –CH₂–CH₃ é etil."],
+  ["Passo 5: montar o nome","A ordem é: posição e nome da ramificação, prefixo, infixo, posição do grupo e sufixo. Número e letra são separados por hífen."],
+  ["Exemplo: butan-2-ol","CH₃–CH(OH)–CH₂–CH₃ tem 4 carbonos (but), só ligações simples (an) e um OH no carbono 2 (ol)."],
+  ["Exemplo: 2-metilpropano","CH₃–CH(CH₃)–CH₃ tem cadeia principal de 3 carbonos (propano) e um metil no carbono 2."],
+  ["Duas formas de escrever","Alguns livros escrevem 2-butanol em vez de butan-2-ol. É o mesmo composto. Use a forma do professor."]
+ ],
+ cards:[
+  ["met","1 carbono"],["et","2 carbonos"],["prop","3 carbonos"],["but","4 carbonos"],["pent","5 carbonos"],["hex","6 carbonos"],
+  ["an","Só ligações simples entre os carbonos"],["en","Uma ligação dupla entre carbonos"],["in","Uma ligação tripla entre carbonos"],
+  ["Termina em o","Hidrocarboneto"],["Termina em ol","Álcool"],["Termina em al","Aldeído"],["Termina em ona","Cetona"],["Ácido ...oico","Ácido carboxílico"],
+  ["metil","A ramificação –CH₃"],["etil","A ramificação –CH₂–CH₃"]
+ ],
+ fnote:"Trechos do resumo modelo para este assunto. Use como base e escreva o seu à mão.",
+ fich:[
+  ["Abertura do resumo","Os compostos orgânicos são formados por cadeias de carbono e são organizados em grupos, de acordo com o grupo funcional que possuem. O nome de cada composto é montado com três partes: o prefixo indica o número de carbonos (met, et, prop, but, pent), o infixo indica o tipo de ligação entre os carbonos (an, en, in) e o sufixo indica o grupo. As propriedades, como temperatura de ebulição e solubilidade em água, dependem da força de atração entre as moléculas."],
+  ["O que cada grupo precisa ter no resumo","O grupo funcional, a regra do nome, um exemplo com fórmula e nome, e pelo menos uma propriedade. São 10 grupos e 10 exemplos."]
+ ],
+ quiz:[
+  ["O que o prefixo do nome indica?",["O tipo de ligação","O número de carbonos da cadeia principal","O grupo funcional","A posição da ramificação"],1,"Met é 1, et é 2, prop é 3, but é 4 e assim por diante."],
+  ["Qual é o prefixo para 4 carbonos?",["but","prop","pent","et"],0,"A sequência é met, et, prop, but, pent, hex."],
+  ["O prefixo “prop” indica quantos carbonos?",["2","4","3","5"],2,"Propano, propanol e propanona têm 3 carbonos."],
+  ["O que o infixo “en” indica?",["Só ligações simples","Uma ligação tripla","Um grupo OH","Uma ligação dupla entre carbonos"],3,"An é simples, en é dupla, in é tripla."],
+  ["O que o infixo “in” indica?",["Uma ligação tripla entre carbonos","Uma ligação dupla","Um nitrogênio","Uma cadeia fechada"],0,"O etino, HC≡CH, tem uma tripla."],
+  ["Um nome que termina em “ol” é de qual grupo?",["Aldeído","Cetona","Álcool","Hidrocarboneto"],2,"Etanol, propan-2-ol e metanol são álcoois."],
+  ["Qual é o sufixo das cetonas?",["al","ona","ol","oico"],1,"Propanona e butanona são cetonas."],
+  ["Por onde começa a numeração da cadeia?",["Sempre pela esquerda","Pela ponta com mais hidrogênios","Pelo carbono do meio","Pela ponta mais próxima do grupo funcional"],3,"O grupo funcional deve ficar com o menor número possível."],
+  ["Como se chama a ramificação –CH₃?",["metil","etil","propil","metano"],0,"Com dois carbonos, –CH₂–CH₃, seria etil."],
+  ["Qual é o nome de CH₃–CH₂–CH₃?",["etano","butano","propano","propeno"],2,"São 3 carbonos (prop), só ligações simples (an) e hidrocarboneto (o)."],
+  ["Qual é o nome de CH₃–CH(OH)–CH₂–CH₃?",["butan-1-ol","butan-2-ol","propan-2-ol","butanal"],1,"São 4 carbonos, e o OH está no carbono 2, contando da ponta mais próxima."],
+  ["Qual é o nome de CH₃–CH(CH₃)–CH₃?",["butano","propano","2-metilbutano","2-metilpropano"],3,"A cadeia principal tem 3 carbonos, e há um metil no carbono 2."],
+  ["No nome pent-2-eno, o que o número 2 indica?",["A posição da ligação dupla","O número de carbonos","O número de hidrogênios","A quantidade de ramificações"],0,"A dupla começa no carbono 2."],
+  ["O prefixo “hex” indica quantos carbonos?",["5","7","6","8"],2,"Hexano tem 6 carbonos."]
+ ]
+},
+{
+ id:"hidrocarbonetos", short:"Hidrocarbonetos", title:"Hidrocarbonetos", when:"Grupo 1 · só carbono e hidrogênio",
+ syn:"Hidrocarbonetos são compostos formados só por carbono e hidrogênio. São apolares, não se dissolvem em água e são a base dos combustíveis.",
+ rem:["São formados só por C e H, e o nome termina em o. O tipo depende da ligação: alcano (simples), alceno (dupla), alcino (tripla).","São apolares. As moléculas se atraem por forças fracas, e por isso as temperaturas de ebulição são baixas.","Não se dissolvem em água. Quanto maior a cadeia, maior a temperatura de ebulição. Quanto mais ramificada, menor."],
+ steps:[
+  ["O que são","Compostos formados só por carbono e hidrogênio. O nome é prefixo + infixo + o."],
+  ["Alcanos","Têm só ligações simples. Fórmula geral CₙH₂ₙ₊₂. Exemplo: butano, CH₃–CH₂–CH₂–CH₃."],
+  ["Alcenos","Têm uma ligação dupla. Fórmula geral CₙH₂ₙ. Exemplo: eteno, CH₂=CH₂."],
+  ["Alcinos","Têm uma ligação tripla. Fórmula geral CₙH₂ₙ₋₂. Exemplo: etino, HC≡CH."],
+  ["Alcadienos","Têm duas ligações duplas. Exemplo: buta-1,3-dieno, CH₂=CH–CH=CH₂."],
+  ["Ciclanos","Têm cadeia fechada, só com ligações simples. Exemplo: ciclo-hexano, C₆H₁₂."],
+  ["Aromáticos","Têm anel benzênico. O mais simples é o benzeno, C₆H₆."],
+  ["São apolares","As moléculas se atraem por forças fracas, chamadas dipolo induzido."],
+  ["Não se dissolvem em água","São menos densos que ela. Por isso o óleo e a gasolina boiam na água."],
+  ["Cadeia maior, ebulição maior","Os menores são gases, os médios são líquidos e os maiores são sólidos."],
+  ["Ramificação diminui a ebulição","Entre dois com o mesmo número de carbonos, o mais ramificado ferve em temperatura menor."],
+  ["Onde aparecem","Petróleo, gás natural, gasolina, gás de cozinha e parafina. São combustíveis."]
+ ],
+ cards:[
+  ["Alcano","Só ligações simples. Fórmula geral CₙH₂ₙ₊₂. Exemplo: propano."],
+  ["Alceno","Uma ligação dupla. Fórmula geral CₙH₂ₙ. Exemplo: eteno."],
+  ["Alcino","Uma ligação tripla. Fórmula geral CₙH₂ₙ₋₂. Exemplo: etino."],
+  ["Alcadieno","Duas ligações duplas. Exemplo: buta-1,3-dieno."],
+  ["Ciclano","Cadeia fechada, só com ligações simples. Exemplo: ciclo-hexano."],
+  ["Aromático","Tem anel benzênico. Exemplo: benzeno, C₆H₆."],
+  ["Metano","CH₄, o hidrocarboneto mais simples. Principal componente do gás natural."],
+  ["Dipolo induzido","A força fraca que atrai moléculas apolares, como as dos hidrocarbonetos."],
+  ["Apolar","Molécula sem polos de carga. Não se dissolve em água."],
+  ["Efeito da ramificação","Cadeia mais ramificada ferve em temperatura menor."]
+ ],
+ fnote:"Trecho do resumo modelo para este grupo. Use como base e escreva o seu à mão.",
+ fich:[
+  ["1. Hidrocarbonetos","São formados só por carbono e hidrogênio, e o nome termina em o. Exemplo: but-1-eno, CH₂=CH–CH₂–CH₃. O nome vem de 4 carbonos (but), uma ligação dupla no carbono 1 (en) e hidrocarboneto (o). São apolares, não se dissolvem em água e têm temperaturas de ebulição baixas."],
+  ["Outros exemplos que podem ser usados","Propano, CH₃–CH₂–CH₃. Eteno, CH₂=CH₂. Etino, HC≡CH. 2-metilpropano, CH₃–CH(CH₃)–CH₃. Benzeno, C₆H₆."]
+ ],
+ quiz:[
+  ["Do que são formados os hidrocarbonetos?",["Carbono, hidrogênio e oxigênio","Só carbono e hidrogênio","Carbono e nitrogênio","Só carbono"],1,"O nome já diz: hidro (hidrogênio) e carboneto (carbono)."],
+  ["O que caracteriza um alcano?",["Só ligações simples entre os carbonos","Uma ligação dupla","Uma ligação tripla","Um anel benzênico"],0,"O infixo an indica só ligações simples."],
+  ["Qual é a fórmula geral dos alcanos?",["CₙH₂ₙ","CₙH₂ₙ₋₂","CₙH₂ₙ₊₂","CₙHₙ"],2,"Metano é CH₄, etano é C₂H₆, propano é C₃H₈."],
+  ["O eteno, CH₂=CH₂, é um:",["Alcano","Alcino","Ciclano","Alceno"],3,"Tem uma ligação dupla, indicada pelo infixo en."],
+  ["Que tipo de ligação o etino tem?",["Uma ligação tripla","Só ligações simples","Uma ligação dupla","Duas ligações duplas"],0,"O infixo in indica tripla: HC≡CH."],
+  ["Qual é o nome de CH₂=CH–CH₂–CH₃?",["butano","but-2-eno","but-1-eno","propeno"],2,"São 4 carbonos, com a dupla começando no carbono 1."],
+  ["Os hidrocarbonetos são:",["Polares","Apolares","Ácidos","Básicos"],1,"Por isso suas moléculas se atraem com forças fracas."],
+  ["O que acontece quando se mistura um hidrocarboneto líquido com água?",["Dissolve por completo","Reage formando ácido","Afunda","Não se dissolve e boia"],3,"É apolar e menos denso que a água."],
+  ["Qual destes tem a maior temperatura de ebulição?",["octano","metano","propano","pentano"],0,"Quanto maior a cadeia, maior a temperatura de ebulição."],
+  ["Entre o pentano e o 2-metilbutano, qual ferve em temperatura menor?",["O pentano","Fervem na mesma temperatura","O 2-metilbutano","Nenhum deles ferve"],2,"A ramificação diminui o contato entre as moléculas."],
+  ["Qual é a força de atração entre moléculas de hidrocarbonetos?",["Ligação de hidrogênio","Dipolo induzido","Dipolo-dipolo","Ligação iônica"],1,"É a mais fraca das três forças entre moléculas."],
+  ["O benzeno é um hidrocarboneto:",["Alcano","Alcino","Ciclano","Aromático"],3,"Aromáticos têm anel benzênico."],
+  ["De onde vem a maior parte dos hidrocarbonetos?",["Do petróleo e do gás natural","Do vinagre","Das proteínas","Da água do mar"],0,"Gasolina, diesel e gás de cozinha são misturas de hidrocarbonetos."],
+  ["Qual é a fórmula molecular do propano?",["C₃H₆","C₂H₆","C₃H₈","C₄H₁₀"],2,"É um alcano com 3 carbonos: CₙH₂ₙ₊₂ dá C₃H₈."]
+ ]
+},
+{
+ id:"oxigenados", short:"Álcool, fenol, éter", title:"Álcoois, fenóis e éteres", when:"Grupos 2, 3 e 7 · oxigênio sem C=O",
+ syn:"Os três têm oxigênio, mas sem carbonila. Álcool e fenol têm OH. O éter tem um oxigênio entre dois carbonos. Ter ou não ter OH muda quase todas as propriedades.",
+ rem:["Álcool tem OH em carbono de ligações simples, e o nome termina em ol. Faz ligações de hidrogênio, por isso ferve em temperatura alta.","Fenol tem OH ligado direto ao anel benzênico. É um ácido fraco e reage com bases.","Éter tem um oxigênio entre dois carbonos, e o nome usa oxi. Não tem OH, então não faz ligações de hidrogênio entre si e ferve em temperatura baixa."],
+ steps:[
+  ["Álcool: o que é","Composto com o grupo OH ligado a um carbono que só faz ligações simples."],
+  ["Álcool: como dar nome","Prefixo + infixo + ol. Exemplos: metanol (CH₃–OH), etanol (CH₃–CH₂–OH), propan-2-ol (CH₃–CH(OH)–CH₃)."],
+  ["Álcool faz ligações de hidrogênio","O OH é polar e atrai fortemente o OH de outra molécula."],
+  ["Por isso ferve em temperatura alta","O etanol ferve a 78 °C. O propano, de tamanho parecido, ferve a −42 °C."],
+  ["Solubilidade dos álcoois","Os de cadeia curta se misturam bem com a água. Quanto maior a cadeia de carbonos, menor a solubilidade."],
+  ["Primário, secundário e terciário","Depende de o carbono do OH estar ligado a um, dois ou três outros carbonos."],
+  ["Fenol: o que é","Composto com o OH ligado diretamente a um anel benzênico. O mais simples é o fenol, C₆H₅–OH."],
+  ["Fenol é um ácido fraco","É mais ácido que os álcoois e reage com bases, como o NaOH."],
+  ["Outras propriedades do fenol","Faz ligações de hidrogênio, mas é pouco solúvel em água, porque o anel é grande e apolar. É sólido, tóxico e corrosivo."],
+  ["Éter: o que é","Composto com um oxigênio entre dois carbonos: R–O–R'."],
+  ["Éter: como dar nome","Parte menor + oxi + nome do hidrocarboneto da parte maior. Exemplos: metoximetano (CH₃–O–CH₃) e etoxietano (CH₃–CH₂–O–CH₂–CH₃)."],
+  ["Éter ferve em temperatura baixa","Não tem OH, então não faz ligações de hidrogênio entre si. O metoximetano ferve a −24 °C, e o etanol, com a mesma fórmula molecular, a 78 °C."],
+  ["Onde aparecem","Etanol em combustível e álcool em gel. Fenol em desinfetantes. Etoxietano como solvente e antigo anestésico."]
+ ],
+ cards:[
+  ["Álcool","OH ligado a carbono de ligações simples. Nome termina em ol. Exemplo: etanol, CH₃–CH₂–OH."],
+  ["Fenol","OH ligado direto ao anel benzênico. Exemplo: fenol, C₆H₅–OH. É um ácido fraco."],
+  ["Éter","Oxigênio entre dois carbonos. Nome usa oxi. Exemplo: etoxietano, CH₃–CH₂–O–CH₂–CH₃."],
+  ["Etanol","CH₃–CH₂–OH. Ferve a 78 °C e se mistura com a água."],
+  ["Propan-2-ol","CH₃–CH(OH)–CH₃. Um álcool secundário."],
+  ["Metoximetano","CH₃–O–CH₃. Um éter com a mesma fórmula molecular do etanol, C₂H₆O."],
+  ["Ligação de hidrogênio","Atração forte entre moléculas que têm H ligado a O ou a N."],
+  ["Álcool primário","O carbono do OH está ligado a um só carbono."],
+  ["Álcool secundário","O carbono do OH está ligado a dois carbonos."],
+  ["Álcool terciário","O carbono do OH está ligado a três carbonos."],
+  ["Álcool x fenol","Os dois têm OH. No fenol, ele está no anel benzênico."]
+ ],
+ fnote:"Trechos do resumo modelo para estes grupos. Use como base e escreva o seu à mão.",
+ fich:[
+  ["2. Álcoois","Têm o grupo OH ligado a um carbono de ligações simples, e o nome termina em ol. Exemplo: propan-2-ol, CH₃–CH(OH)–CH₃. O nome vem de 3 carbonos (prop), ligações simples (an) e OH no carbono 2 (ol). Fazem ligações de hidrogênio, por isso têm temperaturas de ebulição altas, e os de cadeia curta se dissolvem em água."],
+  ["3. Fenóis","Têm o grupo OH ligado diretamente ao anel benzênico. Exemplo: fenol, ou hidroxibenzeno, C₆H₅–OH. Têm caráter ácido fraco, reagem com bases e são pouco solúveis em água."],
+  ["7. Éteres","Têm um oxigênio entre dois carbonos, e o nome usa oxi. Exemplo: metoxietano, CH₃–O–CH₂–CH₃. O nome vem da parte menor (met + oxi) e da parte maior (etano). Não fazem ligações de hidrogênio entre si, por isso são muito voláteis, e são pouco solúveis em água."]
+ ],
+ quiz:[
+  ["O que caracteriza um álcool?",["OH ligado a um carbono de ligações simples","C=O na ponta da cadeia","Oxigênio entre dois carbonos","Nitrogênio ligado a carbono"],0,"Se o OH estiver em um anel benzênico, é fenol."],
+  ["Qual é o nome de CH₃–CH₂–OH?",["metanol","etanal","etanol","etano"],2,"São 2 carbonos (et), ligações simples (an) e álcool (ol)."],
+  ["Qual é o nome de CH₃–CH(OH)–CH₃?",["propan-1-ol","propan-2-ol","propanona","butan-2-ol"],1,"São 3 carbonos, e o OH está no carbono 2."],
+  ["Por que os álcoois fervem em temperatura alta?",["Porque são apolares","Porque têm cadeia fechada","Porque são ácidos","Porque fazem ligações de hidrogênio entre si"],3,"O OH de uma molécula atrai o OH de outra."],
+  ["O que acontece com a solubilidade dos álcoois em água quando a cadeia aumenta?",["Diminui","Aumenta","Não muda","Fica infinita"],0,"A parte apolar da molécula fica maior."],
+  ["O que caracteriza um fenol?",["OH ligado a qualquer carbono","C=O ligado a um anel","OH ligado direto ao anel benzênico","Oxigênio entre dois anéis"],2,"Essa ligação com o anel deixa o fenol mais ácido que os álcoois."],
+  ["Qual é o caráter dos fenóis?",["Básico","Ácido fraco","Neutro","Ácido forte"],1,"São mais ácidos que os álcoois e menos que os ácidos carboxílicos."],
+  ["Com o que os fenóis reagem, e os álcoois não?",["Com água","Com hidrocarbonetos","Com éteres","Com bases, como o NaOH"],3,"Isso mostra o caráter ácido do fenol."],
+  ["O que caracteriza um éter?",["Um oxigênio entre dois carbonos","Um OH na ponta","Um C=O no meio","Um nitrogênio entre dois carbonos"],0,"A forma geral é R–O–R'."],
+  ["Qual é o nome de CH₃–O–CH₂–CH₃?",["etoxietano","metanoato de etila","metoxietano","propan-1-ol"],2,"A parte menor é met (+ oxi), e a maior é etano."],
+  ["Qual é a fórmula do etoxietano?",["CH₃–O–CH₃","CH₃–CH₂–O–CH₂–CH₃","CH₃–CH₂–OH","CH₃–COO–CH₂–CH₃"],1,"São dois grupos de 2 carbonos ligados por um oxigênio."],
+  ["Por que os éteres fervem em temperatura baixa?",["Porque são muito grandes","Porque são ácidos","Porque têm OH","Porque não fazem ligações de hidrogênio entre si"],3,"Sem H ligado a O, não há ligação de hidrogênio entre as moléculas."],
+  ["O etanol e o metoximetano têm:",["A mesma fórmula molecular e grupos diferentes","O mesmo grupo funcional","A mesma temperatura de ebulição","Nada em comum"],0,"Os dois são C₂H₆O, mas um é álcool e o outro é éter."],
+  ["O que é um álcool secundário?",["Um álcool com dois OH","Um álcool com dois carbonos","Um álcool em que o carbono do OH está ligado a dois carbonos","Um álcool pouco importante"],2,"O propan-2-ol é um exemplo."]
+ ]
+},
+{
+ id:"carbonila", short:"Com C=O", title:"Aldeídos, cetonas, ácidos e ésteres", when:"Grupos 4, 5, 6 e 8 · todos com carbonila",
+ syn:"Os quatro têm a carbonila, o grupo C=O. O que muda é onde ela está e o que está ligado a ela. Aprender a fazer essa pergunta resolve a maioria das questões.",
+ rem:["Aldeído tem C=O na ponta da cadeia e termina em al. Cetona tem C=O no meio e termina em ona.","Ácido carboxílico tem –COOH, é ácido fraco e ferve em temperatura maior que a dos álcoois. O nome é ácido ...oico.","Éster tem –COO– entre duas cadeias, vem de ácido + álcool e costuma ter cheiro de fruta. O nome é ...oato de ...ila."],
+ steps:[
+  ["A carbonila","É o grupo C=O, um carbono com ligação dupla a um oxigênio. Ela deixa a molécula polar."],
+  ["Aldeído: o que é","Tem a carbonila na ponta da cadeia. O grupo é escrito como –CHO."],
+  ["Aldeído: como dar nome","Prefixo + infixo + al. Exemplos: metanal (HCHO), etanal (CH₃–CHO), propanal (CH₃–CH₂–CHO)."],
+  ["Cetona: o que é","Tem a carbonila no meio da cadeia, entre dois carbonos."],
+  ["Cetona: como dar nome","Prefixo + infixo + ona. Exemplos: propanona (CH₃–CO–CH₃) e butanona (CH₃–CO–CH₂–CH₃). A partir de 5 carbonos, indica-se a posição."],
+  ["Propriedades de aldeídos e cetonas","São polares, com forças dipolo-dipolo. Não fazem ligações de hidrogênio entre si. Fervem em temperatura maior que a dos hidrocarbonetos e menor que a dos álcoois."],
+  ["Onde aparecem","O metanal em água é o formol. A propanona é a acetona, que remove esmalte."],
+  ["Ácido carboxílico: o que é","Tem a carboxila, –COOH: uma carbonila e um OH no mesmo carbono."],
+  ["Ácido carboxílico: como dar nome","A palavra ácido + prefixo + infixo + oico. Exemplos: ácido metanoico (HCOOH) e ácido etanoico (CH₃–COOH)."],
+  ["Propriedades dos ácidos carboxílicos","São ácidos fracos e reagem com bases. Fazem duas ligações de hidrogênio por par de moléculas, por isso fervem em temperatura maior que a dos álcoois. O ácido etanoico é o do vinagre."],
+  ["Éster: o que é","Tem o grupo –COO– entre duas cadeias. Forma-se na reação de um ácido carboxílico com um álcool."],
+  ["Éster: como dar nome","A parte do ácido termina em oato, e a parte do álcool termina em ila. Exemplo: etanoato de etila, CH₃–COO–CH₂–CH₃."],
+  ["Propriedades dos ésteres","São polares, mas não fazem ligações de hidrogênio entre si. São pouco solúveis em água, e muitos têm cheiro de frutas."],
+  ["Como diferenciar os quatro","C=O na ponta, com H: aldeído. C=O no meio: cetona. C=O com OH: ácido. C=O com O ligado a outro carbono: éster."]
+ ],
+ cards:[
+  ["Carbonila","O grupo C=O."],
+  ["Aldeído","C=O na ponta da cadeia (–CHO). Nome termina em al. Exemplo: etanal, CH₃–CHO."],
+  ["Cetona","C=O entre dois carbonos. Nome termina em ona. Exemplo: propanona, CH₃–CO–CH₃."],
+  ["Ácido carboxílico","Grupo –COOH. Nome: ácido ...oico. Exemplo: ácido etanoico, CH₃–COOH."],
+  ["Éster","Grupo –COO– entre duas cadeias. Nome: ...oato de ...ila. Exemplo: etanoato de etila."],
+  ["Metanal","HCHO. Dissolvido em água, é o formol."],
+  ["Propanona","CH₃–CO–CH₃. É a acetona."],
+  ["Ácido etanoico","CH₃–COOH. É o ácido acético, do vinagre."],
+  ["Carboxila","O grupo –COOH: carbonila e OH no mesmo carbono."],
+  ["Como se forma um éster","Ácido carboxílico + álcool formam éster + água."],
+  ["Ácido x éster","No ácido, o –COO– termina em H. No éster, continua com carbono."],
+  ["Éter x éster","O éter tem só um O entre carbonos. O éster tem também um C=O ao lado."]
+ ],
+ fnote:"Trechos do resumo modelo para estes grupos. Use como base e escreva o seu à mão.",
+ fich:[
+  ["4. Aldeídos","Têm a carbonila (C=O) na ponta da cadeia, e o nome termina em al. Exemplo: propanal, CH₃–CH₂–CHO. O nome vem de 3 carbonos (prop), ligações simples (an) e aldeído (al). São polares, com forças dipolo-dipolo, e fervem em temperatura menor que a dos álcoois."],
+  ["5. Cetonas","Têm a carbonila no meio da cadeia, entre dois carbonos, e o nome termina em ona. Exemplo: propanona, CH₃–CO–CH₃, conhecida como acetona. São polares, e a propanona se mistura com a água e é um bom solvente."],
+  ["6. Ácidos carboxílicos","Têm a carboxila (–COOH), e o nome começa com ácido e termina em oico. Exemplo: ácido etanoico, CH₃–COOH, presente no vinagre. São ácidos fracos, reagem com bases e fazem ligações de hidrogênio fortes, por isso têm temperaturas de ebulição maiores que as dos álcoois."],
+  ["8. Ésteres","Têm o grupo –COO– entre duas cadeias, e o nome tem a forma oato de ila. Exemplo: etanoato de etila, CH₃–COO–CH₂–CH₃. A parte etanoato vem do ácido etanoico, e etila vem do etanol. São pouco solúveis em água e muitos têm cheiro de frutas."]
+ ],
+ quiz:[
+  ["O que é a carbonila?",["O grupo OH","O grupo C=O","O grupo NH₂","Um anel de carbonos"],1,"Aldeídos, cetonas, ácidos carboxílicos, ésteres e amidas têm carbonila."],
+  ["Onde fica a carbonila em um aldeído?",["Na ponta da cadeia","No meio da cadeia","Ligada a um nitrogênio","Em um anel benzênico"],0,"Por isso o grupo é escrito como –CHO."],
+  ["Onde fica a carbonila em uma cetona?",["Na ponta da cadeia","Ligada a um OH","Entre dois carbonos","Ligada a um nitrogênio"],2,"Por isso a menor cetona tem 3 carbonos."],
+  ["Qual é o nome de CH₃–CH₂–CHO?",["propanona","propan-1-ol","ácido propanoico","propanal"],3,"São 3 carbonos, com a carbonila na ponta: aldeído, sufixo al."],
+  ["Qual é o nome de CH₃–CO–CH₃?",["propanona","propanal","etanoato de metila","metoxietano"],0,"A carbonila está no meio: cetona, sufixo ona."],
+  ["Qual é o nome oficial da acetona?",["etanal","metanal","propanona","butanona"],2,"É a cetona mais simples, usada para remover esmalte."],
+  ["O que é o formol?",["Etanol em água","Metanal dissolvido em água","Ácido etanoico puro","Propanona em água"],1,"O metanal é o aldeído mais simples."],
+  ["Qual é o grupo funcional dos ácidos carboxílicos?",["–OH","–CHO","–O–","–COOH"],3,"É a carboxila: carbonila e OH no mesmo carbono."],
+  ["Qual é o nome de CH₃–COOH?",["ácido etanoico","ácido metanoico","etanal","etanol"],0,"São 2 carbonos, contando o da carboxila."],
+  ["Qual ácido está presente no vinagre?",["Ácido metanoico","Ácido butanoico","Ácido etanoico","Ácido propanoico"],2,"Também é chamado de ácido acético."],
+  ["Por que um ácido carboxílico ferve em temperatura maior que um álcool de tamanho parecido?",["Porque é apolar","Porque faz duas ligações de hidrogênio por par de moléculas","Porque não tem oxigênio","Porque é um gás"],1,"A atração entre as moléculas é ainda mais forte que nos álcoois."],
+  ["Qual é o nome de CH₃–COO–CH₂–CH₃?",["etoxietano","ácido butanoico","butanona","etanoato de etila"],3,"Etanoato vem do ácido etanoico, e etila vem do etanol."],
+  ["Pelo que muitos ésteres são conhecidos?",["Pelo cheiro de frutas","Pelo cheiro de peixe","Por serem muito ácidos","Por serem sólidos duros"],0,"São usados como aromatizantes de alimentos."],
+  ["De que reação se forma um éster?",["Álcool + água","Amina + ácido","Ácido carboxílico + álcool","Aldeído + cetona"],2,"A reação também forma água."],
+  ["Que força atrai as moléculas de aldeídos e cetonas?",["Ligação de hidrogênio","Dipolo-dipolo","Dipolo induzido apenas","Ligação iônica"],1,"São polares, mas não têm H ligado a O."],
+  ["Como diferenciar um ácido carboxílico de um éster?",["O ácido não tem oxigênio","O éster tem nitrogênio","O ácido tem anel benzênico","No ácido, o –COO– termina em H; no éster, continua com carbono"],3,"–COOH é ácido. –COO–C é éster."]
+ ]
+},
+{
+ id:"nitrogenados", short:"Aminas, amidas e comparações", title:"Aminas, amidas e comparações", when:"Grupos 9 e 10 · e o quadro geral",
+ syn:"Aminas e amidas têm nitrogênio. A diferença é a carbonila ao lado. Depois delas, vale juntar tudo: quem ferve mais, quem dissolve em água e quem é ácido ou básico.",
+ rem:["Amina deriva da amônia, tem N ligado a carbono e é básica. Amida tem N ligado direto a um C=O e é praticamente neutra.","A temperatura de ebulição depende da força entre as moléculas: hidrocarboneto < aldeído ou cetona < álcool < ácido carboxílico.","Em água, dissolvem-se os compostos polares de cadeia curta. Ácidos carboxílicos e fenóis são ácidos. Aminas são básicas."],
+ steps:[
+  ["Amina: o que é","Composto derivado da amônia, NH₃, em que um ou mais hidrogênios foram trocados por cadeias de carbono."],
+  ["Amina: como dar nome","Nome das cadeias ligadas ao nitrogênio + amina. Exemplos: metilamina (CH₃–NH₂), etilamina (CH₃–CH₂–NH₂), dimetilamina (CH₃–NH–CH₃)."],
+  ["Primária, secundária e terciária","Depende de o nitrogênio estar ligado a uma, duas ou três cadeias de carbono."],
+  ["Aminas são básicas","Reagem com ácidos formando sais."],
+  ["Outras propriedades das aminas","As primárias e as secundárias fazem ligações de hidrogênio, mais fracas que as dos álcoois. As menores se dissolvem em água e têm cheiro de peixe."],
+  ["Amida: o que é","Composto com um nitrogênio ligado diretamente a uma carbonila: –CO–NH₂."],
+  ["Amida: como dar nome","Prefixo + infixo + amida. Exemplos: metanamida (HCO–NH₂) e etanamida (CH₃–CO–NH₂)."],
+  ["Propriedades das amidas","São muito polares e fazem ligações de hidrogênio fortes. Têm temperaturas de fusão e de ebulição altas. São praticamente neutras."],
+  ["Onde aparecem","Aminas em medicamentos e no cheiro de peixe. Amidas na ureia, no náilon e nas proteínas."],
+  ["As três forças entre moléculas","Dipolo induzido é fraca (hidrocarbonetos). Dipolo-dipolo é média (aldeídos, cetonas, ésteres, éteres). Ligação de hidrogênio é forte (álcoois, ácidos, aminas, amidas)."],
+  ["A ordem da ebulição","Para compostos de tamanho parecido: hidrocarboneto < aldeído ou cetona < álcool < ácido carboxílico."],
+  ["Solubilidade em água","Semelhante dissolve semelhante. A água é polar e dissolve compostos polares de cadeia curta. Hidrocarbonetos não se dissolvem."],
+  ["Quem é ácido e quem é básico","Ácidos carboxílicos e fenóis são ácidos. Aminas são básicas. Os outros grupos são praticamente neutros."],
+  ["A pergunta que resolve os pares","Tem C=O? Se tem, onde ele está e o que está ligado a ele?"]
+ ],
+ cards:[
+  ["Amina","N ligado a carbono, sem C=O ao lado. É básica. Exemplo: metilamina, CH₃–NH₂."],
+  ["Amida","N ligado direto a um C=O. Nome termina em amida. Exemplo: etanamida, CH₃–CO–NH₂."],
+  ["Dimetilamina","CH₃–NH–CH₃. Uma amina secundária."],
+  ["Trimetilamina","Uma amina terciária. Dá o cheiro de peixe estragado."],
+  ["Ureia","Uma amida presente na urina e usada em fertilizantes."],
+  ["Dipolo induzido","Força fraca, entre moléculas apolares. Hidrocarbonetos."],
+  ["Dipolo-dipolo","Força média, entre moléculas polares. Aldeídos, cetonas, ésteres e éteres."],
+  ["Ligação de hidrogênio","Força forte, quando há H ligado a O ou N. Álcoois, ácidos, aminas e amidas."],
+  ["Ordem da ebulição","hidrocarboneto < aldeído ou cetona < álcool < ácido carboxílico"],
+  ["Semelhante dissolve semelhante","Polar dissolve polar. Apolar dissolve apolar."],
+  ["Grupos ácidos","Ácidos carboxílicos e fenóis."],
+  ["Grupo básico","Aminas."]
+ ],
+ fnote:"Trechos do resumo modelo para estes grupos e para o fechamento. Use como base e escreva o seu à mão.",
+ fich:[
+  ["9. Aminas","São derivadas da amônia, com nitrogênio ligado a carbono, e o nome termina em amina. Exemplo: etilamina, CH₃–CH₂–NH₂. Têm caráter básico, reagem com ácidos e as menores têm cheiro de peixe."],
+  ["10. Amidas","Têm um nitrogênio ligado diretamente a uma carbonila, e o nome termina em amida. Exemplo: etanamida, CH₃–CO–NH₂. Fazem ligações de hidrogênio fortes, por isso têm temperaturas de fusão e de ebulição altas, e são praticamente neutras."],
+  ["Fechamento do resumo","Comparando os grupos, a temperatura de ebulição aumenta conforme a força entre as moléculas: os hidrocarbonetos têm as forças mais fracas, os aldeídos e as cetonas têm forças médias, e os álcoois, os ácidos carboxílicos e as amidas fazem ligações de hidrogênio. A solubilidade em água é maior nos compostos polares de cadeia curta e diminui quando a cadeia de carbonos cresce."],
+  ["Conferência antes de entregar","Os 10 grupos aparecem. Cada grupo tem a regra do nome, um exemplo com fórmula e nome e pelo menos uma propriedade. Nome e turma estão na folha."]
+ ],
+ quiz:[
+  ["De qual substância as aminas derivam?",["Da água","Da amônia, NH₃","Do metano","Do ácido etanoico"],1,"Troca-se um ou mais H da amônia por cadeias de carbono."],
+  ["Qual é o nome de CH₃–NH₂?",["metilamina","metanamida","etilamina","metanol"],0,"Um grupo metil ligado ao nitrogênio."],
+  ["Qual é o caráter das aminas?",["Ácido","Neutro","Básico","Ácido forte"],2,"Por isso reagem com ácidos, formando sais."],
+  ["A dimetilamina, CH₃–NH–CH₃, é uma amina:",["Primária","Terciária","Quaternária","Secundária"],3,"O nitrogênio está ligado a duas cadeias de carbono."],
+  ["O cheiro de peixe estragado vem de qual grupo?",["Aminas","Ésteres","Aldeídos","Álcoois"],0,"Principalmente da trimetilamina."],
+  ["O que caracteriza uma amida?",["N ligado a um anel benzênico","OH ligado a um C=O","N ligado diretamente a um C=O","Oxigênio entre dois carbonos"],2,"O grupo é –CO–NH₂."],
+  ["Qual é o nome de CH₃–CO–NH₂?",["etilamina","etanamida","metanamida","propanamida"],1,"São 2 carbonos, contando o da carbonila."],
+  ["Por que as amidas têm temperaturas de ebulição altas?",["Porque são apolares","Porque são gases","Porque não têm oxigênio","Porque fazem ligações de hidrogênio fortes"],3,"A etanamida é sólida em temperatura ambiente."],
+  ["Que ligação une os aminoácidos nas proteínas?",["Uma ligação de amida","Uma ligação de éter","Uma ligação de álcool","Uma ligação de cetona"],0,"Também chamada de ligação peptídica."],
+  ["Como diferenciar uma amina de uma amida?",["A amina tem oxigênio","A amida não tem nitrogênio","Na amida, o N está ligado a um C=O","A amina tem anel benzênico"],2,"Sem C=O ao lado do N, é amina."],
+  ["Qual é a força mais forte entre moléculas?",["Dipolo induzido","Ligação de hidrogênio","Dipolo-dipolo","Todas são iguais"],1,"Ela aparece quando há H ligado a O ou a N."],
+  ["Qual é a ordem crescente de temperatura de ebulição, para tamanhos parecidos?",["ácido < álcool < aldeído < hidrocarboneto","álcool < hidrocarboneto < ácido < aldeído","aldeído < hidrocarboneto < ácido < álcool","hidrocarboneto < aldeído < álcool < ácido"],3,"Quanto mais forte a atração entre as moléculas, maior a temperatura."],
+  ["Um hidrocarboneto se dissolve em água?",["Não, porque é apolar e a água é polar","Sim, sempre","Só se for aquecido","Sim, porque é polar"],0,"Semelhante dissolve semelhante."],
+  ["Quais grupos têm caráter ácido?",["Aminas e amidas","Éteres e ésteres","Ácidos carboxílicos e fenóis","Aldeídos e cetonas"],2,"Os ácidos carboxílicos são os mais ácidos."],
+  ["A qual grupo pertence CH₃–CH₂–CO–NH₂?",["Amina","Amida","Cetona","Ácido carboxílico"],1,"O nitrogênio está ligado a um C=O. É a propanamida."],
+  ["A qual grupo pertence CH₃–CH₂–O–CH₃?",["Álcool","Éster","Cetona","Éter"],3,"Um oxigênio entre dois carbonos, sem C=O. É o metoxietano."]
+ ]
+}
+];
+
+var TABS = [["ideias","As ideias"],["conceitos","Cartões"],["fich","Resumo"],["quiz","Quiz"]];
+var KEY = "quimica10grupos";
+var saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+function persist(){ try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+
+var state = { ep:0, tab:"ideias", step:0, all:false, open:{}, review:false };
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function $(id){ return document.getElementById(id); }
+
+function renderRail(){
+  var h = "";
+  EPS.forEach(function(e,i){
+    var done = typeof saved[i] === "number";
+    h += '<button class="ep-btn'+(done?' done':'')+'" data-ep="'+i+'" aria-current="'+(i===state.ep)+'"><b>'+(i+1)+'</b><span>'+esc(e.short)+'</span></button>';
+  });
+  $("rail").innerHTML = h;
+  var n = EPS.filter(function(_,i){ return typeof saved[i] === "number"; }).length;
+  $("bar").style.width = (n/EPS.length*100)+"%";
+  $("progress-text").textContent = n+" de "+EPS.length+" quizzes feitos";
+  var cur = $("rail").querySelector('[aria-current="true"]');
+  if (cur && cur.scrollIntoView) cur.scrollIntoView({block:"nearest",inline:"center"});
+}
+
+function renderIdeias(e){
+  var s = e.steps, i = state.step, h = "";
+  if (state.all){
+    h += '<div class="card"><ol class="all">';
+    s.forEach(function(x){ h += '<li><b>'+esc(x[0])+'.</b> '+esc(x[1])+'</li>'; });
+    h += '</ol></div><button class="link" data-act="toggle-all">Voltar para um passo por vez</button>';
+  } else {
+    h += '<div class="card step"><div class="step-count">Passo '+(i+1)+' de '+s.length+'</div><h3>'+esc(s[i][0])+'</h3><p>'+esc(s[i][1])+'</p>';
+    h += '<div class="dots">';
+    s.forEach(function(_,k){ h += '<button data-step="'+k+'" aria-label="Ir para o passo '+(k+1)+'" aria-current="'+(k===i)+'"></button>'; });
+    h += '</div><div class="row"><button class="btn ghost" data-act="prev"'+(i===0?' disabled':'')+'>Anterior</button>';
+    if (i < s.length-1) h += '<button class="btn" data-act="next">Próximo passo</button>';
+    else h += '<button class="btn" data-tab="conceitos">Ver os cartões</button>';
+    h += '</div></div><button class="link" data-act="toggle-all">Ver todos os passos de uma vez</button>';
+  }
+  h += '<div class="remember"><small>O essencial em 3 pontos</small><ol>'+e.rem.map(function(r){ return '<li>'+esc(r)+'</li>'; }).join('')+'</ol></div>';
+  return h;
+}
+
+function renderConceitos(e){
+  var h = '<p class="note">Toque em cada cartão. Antes de virar, tente dizer a resposta.</p><div class="people">';
+  e.cards.forEach(function(p,k){
+    var open = !!state.open[k];
+    h += '<button class="person" data-person="'+k+'" aria-expanded="'+open+'"><b>'+esc(p[0])+'</b>'+(open?'<span class="role">'+esc(p[1])+'</span>':'<span class="hint">Toque para ver</span>')+'</button>';
+  });
+  h += '</div><div class="row"><button class="btn" data-tab="fich">Ir para o resumo</button></div>';
+  return h;
+}
+
+function renderFich(e){
+  var h = '<p class="note">'+esc(e.fnote)+'</p>';
+  e.fich.forEach(function(a){ h += '<details><summary>'+esc(a[0])+'</summary><p>'+esc(a[1])+'</p></details>'; });
+  h += '<div class="row"><button class="btn" data-tab="quiz">Fazer o quiz</button></div>';
+  return h;
+}
+
+function qz(ep){
+  if (!saved.quiz || typeof saved.quiz !== "object") saved.quiz = {};
+  var z = saved.quiz[ep];
+  if (!z || !Array.isArray(z.ans)) z = saved.quiz[ep] = { ans:[], qi:0, fin:false };
+  return z;
+}
+function qScore(ep){
+  var z = qz(ep), q = EPS[ep].quiz, s = 0;
+  z.ans.forEach(function(a,k){ if (q[k] && a === q[k][2]) s++; });
+  return s;
+}
+function renderQuiz(e){
+  var q = e.quiz, z = qz(state.ep), h = "", n = q.length, answered = z.ans.length;
+  if (z.qi > answered) z.qi = answered;
+  if (z.qi > n-1) z.qi = n-1;
+  if (z.fin && !state.review){
+    var s = qScore(state.ep), msg = s===n ? "Gabaritou! Esse assunto está dominado." : s>=n*0.6 ? "Muito bom. Reveja as que errou e, se quiser, tente de novo." : "Tudo bem errar. Reveja suas respostas, volte às ideias com calma e refaça o quiz.";
+    h += '<div class="card score"><div class="big">'+s+'/'+n+'</div><p>'+msg+'</p><div class="row"><button class="btn" data-act="review">Rever minhas respostas</button>';
+    if (state.ep < EPS.length-1) h += '<button class="btn ghost" data-ep="'+(state.ep+1)+'">Próximo assunto</button>';
+    h += '</div><div class="row"><button class="link" data-act="retry">Refazer do zero (apaga as respostas deste quiz)</button></div></div>';
+    return h;
+  }
+  var x = q[z.qi], picked = z.ans[z.qi], done = picked != null;
+  h += '<div class="card q"><div class="q-count">Pergunta '+(z.qi+1)+' de '+n+' · '+answered+' respondidas · '+qScore(state.ep)+' certas</div><h3>'+esc(x[0])+'</h3><div class="opts">';
+  x[1].forEach(function(o,k){
+    var c = "", tag = "";
+    if (done && k===x[2]){ c=" right"; tag='<span class="tag">Resposta certa</span>'; }
+    else if (done && k===picked){ c=" wrong"; tag='<span class="tag">Sua resposta</span>'; }
+    h += '<button class="opt'+c+'" data-opt="'+k+'"'+(done?' disabled':'')+'>'+esc(o)+tag+'</button>';
+  });
+  h += '</div>';
+  if (done) h += '<div class="fb"><b>'+(picked===x[2]?"Isso mesmo.":"Quase.")+'</b> '+esc(x[3])+'</div>';
+  h += '<div class="row"><button class="btn ghost" data-act="prevq"'+(z.qi===0?' disabled':'')+'>Anterior</button>';
+  if (z.qi < n-1) h += '<button class="btn" data-act="nextq"'+(done?'':' disabled')+'>Próxima pergunta</button>';
+  else h += '<button class="btn" data-act="result"'+(answered>=n?'':' disabled')+'>Ver resultado</button>';
+  if (z.fin) h += '<button class="btn ghost" data-act="result">Voltar ao resultado</button>';
+  h += '</div></div>';
+  h += '<div class="card"><div class="q-count">Suas respostas. Toque em um número para rever.</div><div class="qnav">';
+  q.forEach(function(_,k){
+    var c = k < answered ? (z.ans[k]===q[k][2] ? "ok" : "no") : "";
+    var lab = 'Pergunta '+(k+1)+(k < answered ? (z.ans[k]===q[k][2] ? ', certa' : ', errada') : ', ainda não respondida');
+    h += '<button class="'+c+'" data-q="'+k+'" aria-label="'+lab+'" aria-current="'+(k===z.qi)+'"'+(k>answered?' disabled':'')+'>'+(k+1)+'</button>';
+  });
+  h += '</div></div>';
+  h += '<p class="note">Suas respostas ficam salvas neste aparelho, mesmo se você fechar a página.'+(typeof saved[state.ep]==="number" ? ' Melhor resultado até agora: '+saved[state.ep]+'/'+n+'.' : '')+'</p>';
+  return h;
+}
+
+function render(){
+  var e = EPS[state.ep];
+  var h = '<section class="ep-head"><span class="when">'+esc(e.when)+'</span><h2>'+esc(e.title)+'</h2><p>'+esc(e.syn)+'</p></section>';
+  h += '<div class="tabs" role="tablist">';
+  TABS.forEach(function(t){ h += '<button class="tab" role="tab" data-tab="'+t[0]+'" aria-selected="'+(state.tab===t[0])+'">'+t[1]+'</button>'; });
+  h += '</div><div class="panel">';
+  h += state.tab==="ideias" ? renderIdeias(e) : state.tab==="conceitos" ? renderConceitos(e) : state.tab==="fich" ? renderFich(e) : renderQuiz(e);
+  h += '</div>';
+  $("main").innerHTML = h;
+  renderRail();
+}
+
+function goEp(i){
+  state = { ep:i, tab:"ideias", step:0, all:false, open:{}, review:false };
+  var want = "#"+EPS[i].id;
+  if (location.hash !== want) { try { history.replaceState(null,"",want); } catch (e) { location.hash = EPS[i].id; } }
+  render(); window.scrollTo(0,0);
+}
+
+document.addEventListener("click", function(ev){
+  var t = ev.target.closest("button"); if (!t) return;
+  var d = t.dataset, e = EPS[state.ep], z = qz(state.ep);
+  if (d.ep != null) return goEp(+d.ep);
+  if (d.tab){ state.tab = d.tab; render(); return; }
+  if (d.step != null){ state.step = +d.step; render(); return; }
+  if (d.person != null){ state.open[d.person] = !state.open[d.person]; render(); return; }
+  if (d.opt != null){ if (z.ans[z.qi] == null && z.qi === z.ans.length){ z.ans[z.qi] = +d.opt; persist(); render(); } return; }
+  if (d.q != null){ if (+d.q <= z.ans.length){ z.qi = +d.q; persist(); render(); } return; }
+  if (d.act === "next"){ state.step = Math.min(state.step+1, e.steps.length-1); render(); }
+  else if (d.act === "prev"){ state.step = Math.max(state.step-1, 0); render(); }
+  else if (d.act === "toggle-all"){ state.all = !state.all; render(); }
+  else if (d.act === "nextq"){ if (z.qi < e.quiz.length-1) z.qi++; persist(); render(); }
+  else if (d.act === "prevq"){ if (z.qi > 0) z.qi--; persist(); render(); }
+  else if (d.act === "result"){
+    if (z.ans.length < e.quiz.length) return;
+    z.fin = true; state.review = false;
+    var sc = qScore(state.ep); if (typeof saved[state.ep] !== "number" || sc > saved[state.ep]) saved[state.ep] = sc;
+    persist(); render();
+  }
+  else if (d.act === "review"){ state.review = true; z.qi = 0; persist(); render(); }
+  else if (d.act === "retry"){ saved.quiz[state.ep] = { ans:[], qi:0, fin:false }; state.review = false; persist(); render(); }
+});
+
+document.addEventListener("keydown", function(ev){
+  if (state.tab !== "ideias" || state.all) return;
+  var n = EPS[state.ep].steps.length;
+  if (ev.key === "ArrowRight" && state.step < n-1){ state.step++; render(); }
+  if (ev.key === "ArrowLeft" && state.step > 0){ state.step--; render(); }
+});
+
+function fromHash(){
+  var id = location.hash.replace("#",""), i = EPS.map(function(e){ return e.id; }).indexOf(id);
+  return i < 0 ? 0 : i;
+}
+window.addEventListener("hashchange", function(){ var i = fromHash(); if (i !== state.ep) goEp(i); });
+state.ep = fromHash();
+render();
+</script>
+</body>
+</html>
